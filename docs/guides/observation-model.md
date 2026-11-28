@@ -6,7 +6,7 @@
 |---|---|---|
 | Interaction | `inter:Interaction` | A digital action involving a honeypot, identified when the evidence permits. |
 | Observation information | `evidence:Observation` | An informational account describing an interaction, an object, or available state. |
-| Source record | `evidence:SourceRecord` | An identifiable record supporting that account, such as a source message or a row within a dataset version. |
+| Source record | `evidence:SourceRecord` | An identifiable logical record or immutable record version supporting that account, such as a current SQL row or a source message in an immutable segment. |
 | Observed digital object | UCO `observable:ObservableObject` or an appropriate subclass | An object characterized by an observation; no additional local object class is required. |
 
 The classes and properties are defined in [interaction.ttl](../../ontology/interaction.ttl) and [evidence.ttl](../../ontology/evidence.ttl). These roles do not depend on a particular protocol, software product, or source schema.
@@ -62,4 +62,6 @@ These rules support stateless and partially recorded interactions as well as ses
 
 ## Traceability
 
-The [traceability guide](./traceability.md) specifies paths from observations and enrichments to deployments, records, and dataset versions. Capture origin, evidential support, described subjects, lookup sources, and PROV derivation/generation remain distinct. Missing links leave partial information; they do not introduce mandatory session or provenance-process requirements.
+The [traceability guide](./traceability.md) specifies paths from observations and enrichments to deployments, records, and logical datasets or immutable versions. Capture origin, evidential support, described subjects, lookup sources, and PROV derivation/generation remain distinct. Missing links leave partial information; they do not introduce mandatory session or provenance-process requirements.
+
+Current-state publication may update an observation's described values while preserving the logical account and its interpretation identity. It does not preserve earlier descriptions. Immutable version publication identifies the corresponding version separately; neither mode silently establishes a historical derivation process.

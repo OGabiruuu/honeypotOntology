@@ -31,7 +31,7 @@ Every relationship below is a subclass alignment, not a claim of equivalence wit
 | `evidence:Observation` | `core:UcoObject` | The application term denotes information. UCO `Observation` instead denotes an observing action, so it is not an appropriate superclass for this result. |
 | `evidence:ObservationActivity` | `observable:Observation` | This term specifically denotes the temporal act of observing. |
 | `evidence:TransformationActivity` | `action:Action` | Translation and normalization are performed processes. |
-| `evidence:SourceDataset` | `core:UcoObject` | A versioned record-location scope can be a file, capture segment, database snapshot, or another source representation. |
+| `evidence:SourceDataset` | `core:UcoObject` | An identified logical dataset or immutable record-location scope can be a live SQL source, file, capture segment, or database snapshot. Logical-source identity does not imply immutable state. |
 | `evidence:SourceRecord` | `core:UcoObject` | Source rows can describe accumulated state. They are not universally an event record or one event occurrence. |
 | `evidence:CapturedArtifact` | `observable:ObservableObject` | Retained digital material fits the generic UCO object concept without assuming a file format or transfer direction. |
 | `enrich:DerivedInformation` | `core:UcoObject` | A shared informational superclass covers enrichment and analysis without asserting that every lookup is analysis. |
@@ -44,7 +44,7 @@ Every relationship below is a subclass alignment, not a claim of equivalence wit
 
 `evidence:describesObject` likewise uses `observable:ObservableObject` directly as its range. Being an observed object is a relational role, so a redundant application class is not introduced. `evidence:describesInteraction` instead targets the local specialization of UCO `ObservableAction`. Both specialize the general description property, without equating objects, actions, observation information, or source records. See the [observation model](../guides/observation-model.md).
 
-UCO 1.5.0 declares `core:Event` disjoint with `action:Action`. Therefore, `inter:Interaction`, observation activities, transformation activities, and analysis activities must not also be classified as `core:Event`. A Cowrie event-type label does not justify assigning that UCO class. There is no global equivalence between UCO actions or events and PROV activities.
+UCO 1.5.0 declares `core:Event` disjoint with `action:Action`. Therefore, `inter:Interaction`, observation activities, transformation activities, and analysis activities must not also be classified as `core:Event`. A source event-type label does not justify assigning that UCO class. There is no global equivalence between UCO actions or events and PROV activities.
 
 Application properties are introduced for meanings absent from the selected reused properties: installation association, presented environments, optional session context, source location, and evidential support. For example, `evidence:supportedByRecord` is not a subproperty of `prov:wasDerivedFrom`: a supporting record does not prove a specific derivation.
 
@@ -68,6 +68,7 @@ Local report-scoped properties avoid stronger or different meanings of existing 
 |---|---|
 | Presented authentication fields and public-key material | UCO `observable:Credential` specifically denotes a login/password combination; a generic authentication report need not contain such a pair or a verified account. |
 | `evidence:reportedOutcome` with its scope | UCO `action:actionStatus` characterizes an action's state; an ambiguous source flag is not automatically that state. |
+| `evidence:authenticationOutcome` | A named result belongs to informational `evidence:AuthenticationObservation`, not automatically to a UCO action. Accepted/rejected are outcome individuals, not actors, activities, or session classes. |
 | `evidence:observedAtTime` | PROV `generatedAtTime` describes entity generation, not automatically the source-reported observation time. |
 | `evidence:reportedDurationSeconds` | UCO `observable:duration` is defined for phone-call duration with an integer range; it is not a generic fractional observation-duration field. |
 | Original event types, messages, and detector labels | These are reported metadata, not identity keys, universal class names, exploit actions, or confirmed system effects. |

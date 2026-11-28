@@ -18,7 +18,7 @@ The ontology's vocabulary is expressed in OWL using Turtle and organized into fo
 - [Country/ASN enrichments, sources, and lookup times](./docs/guides/geoip-vocabulary.md)
 - [Ontology entry point](./ontology/honeypot.ttl) and [local import catalog](./ontology/catalog-v001.xml)
 
-This draft establishes the shared structure; it does not include executable source mappings, observation datasets, federation services, or SHACL validation. Detailed domain coverage remains tracked in the checklist.
+The shared structure includes named authentication outcomes and an initial [authentication SHACL profile](./shapes/authentication.ttl). Source mappings, publication services, and federation engines are responsibilities of implementations adopting the ontology. The vocabulary supports current-state and immutable-version publication without prescribing a storage system or query engine. Detailed domain coverage remains tracked in the checklist.
 
 ### How to implement at your honeypot
 

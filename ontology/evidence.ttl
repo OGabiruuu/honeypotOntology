@@ -47,15 +47,15 @@ evidence:TransformationActivity
 evidence:SourceDataset
     a owl:Class ;
     rdfs:subClassOf core:UcoObject , prov:Entity ;
-    rdfs:label "Source dataset version"@en ;
-    rdfs:comment "An identified dataset version or immutable capture segment used as a scope for locating source records. Its identity is independent of a file path, database name, or transport."@en ;
+    rdfs:label "Source dataset"@en ;
+    rdfs:comment "An identified logical source dataset, immutable dataset version, or capture segment used as a scope for locating source records. A logical dataset may expose changing current state without retaining historical versions. Its identity is independent of a file path, database name, or transport; publishers document its lifecycle and mutability."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:SourceRecord
     a owl:Class ;
     rdfs:subClassOf core:UcoObject , prov:Entity ;
     rdfs:label "Source record"@en ;
-    rdfs:comment "An identified record within a particular source dataset version. It may describe one interaction, several aspects, or accumulated state; it is not assumed to be a single event."@en ;
+    rdfs:comment "An identified logical record in a source dataset, or a record in an identified immutable dataset version. A logical record may retain its identity while its current values change. It may describe one interaction, several aspects, or accumulated state; it is not assumed to be a single event or an immutable historical revision."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:CapturedArtifact
@@ -120,7 +120,7 @@ evidence:inSourceDataset
     rdfs:domain evidence:SourceRecord ;
     rdfs:range evidence:SourceDataset ;
     rdfs:label "in source dataset"@en ;
-    rdfs:comment "Identifies the source dataset version within which a record locator is interpreted. This is a containment relation, not a PROV derivation assertion."@en ;
+    rdfs:comment "Identifies the logical source dataset or immutable dataset version within which a record locator is interpreted. This is a containment relation, not a PROV derivation assertion or a guarantee of historical version retention."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:sourceDeployment
@@ -144,7 +144,7 @@ evidence:recordLocator
     rdfs:domain evidence:SourceRecord ;
     rdfs:range xsd:string ;
     rdfs:label "record locator in it's original source"@en ;
-    rdfs:comment "A publisher-documented locator within an identified source dataset version for a record. It must include the relevant collection or table scope and must not be interpreted as a global identifier."@en ;
+    rdfs:comment "A publisher-documented locator within an identified source dataset for a logical record or immutable record version. It must include the relevant collection or table scope and must not be interpreted as a global identifier."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:localIdentifier
@@ -400,6 +400,32 @@ evidence:authenticationMethod
     rdfs:range xsd:string ;
     rdfs:label "reported authentication method"@en ;
     rdfs:comment "The authentication method when explicitly known. Do not infer method, acceptance, or a complete credential pair merely from a fingerprint report."@en ;
+    rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
+
+evidence:AuthenticationOutcome
+    a owl:Class ;
+    rdfs:label "Authentication outcome"@en ;
+    rdfs:comment "A named result reported for an authentication attempt. It describes the honeypot's acceptance decision, not an actor identity or compromise outside the honeypot. Additional explicitly reported outcomes may be introduced without treating missing information as rejection."@en ;
+    rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
+
+evidence:AuthenticationAccepted
+    a owl:NamedIndividual , evidence:AuthenticationOutcome ;
+    rdfs:label "Authentication accepted"@en ;
+    rdfs:comment "The honeypot reported acceptance of this authentication attempt."@en ;
+    rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
+
+evidence:AuthenticationRejected
+    a owl:NamedIndividual , evidence:AuthenticationOutcome ;
+    rdfs:label "Authentication rejected"@en ;
+    rdfs:comment "The honeypot reported rejection of this authentication attempt. This is not inferred from missing acceptance information."@en ;
+    rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
+
+evidence:authenticationOutcome
+    a owl:ObjectProperty ;
+    rdfs:domain evidence:AuthenticationObservation ;
+    rdfs:range evidence:AuthenticationOutcome ;
+    rdfs:label "reported authentication outcome"@en ;
+    rdfs:comment "Relates an informational authentication observation to a named reported outcome. It is not a session-wide status or UCO action status. Profile-specific SHACL constraints validate allowed values and multiplicity; this property is not globally functional."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:reportedRealm

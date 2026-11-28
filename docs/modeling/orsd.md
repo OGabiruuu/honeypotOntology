@@ -8,7 +8,7 @@ This application ontology aims to enable semantic interoperability between distr
 
 ### Scope
 
-The ontology must support the integration of different kinds of honeypots through shared concepts and extensible representations of implementation-specific capabilities. The existing Cowrie-based application and its JSON logs and PostgreSQL schema provide reference sources for eliciting and validating requirements; they do not define structural requirements for other honeypots.
+The ontology must support the integration of different kinds of honeypots through shared concepts and extensible representations of implementation-specific capabilities. Requirements cover heterogeneous source representations, including structured logs, relational records, and accumulated state, without prescribing a particular honeypot product, source schema, or storage system.
 
 The covered concepts include:
 
@@ -46,7 +46,7 @@ It aims to be used by programmers, and AI Agents who want to constuct federated 
 ### Functional
 
 - Support integrated and federated queries across independent deployments, retaining the originating honeypot and source traceability for each returned observation.
-- Support representations derived from both JSON logs and the existing PostgreSQL schema, documenting coverage differences without requiring other honeypots to use either format.
+- Support representations derived from heterogeneous logs, records, and source datasets, documenting coverage differences without requiring a particular format or database schema.
 - Distinguish an observed occurrence from its source records and derived representations, so multiple representations do not automatically imply multiple occurrences.
 - Preserve original event types, observed values, and available source references, and document normalization, truncation, defaults, or other transformations affecting their interpretation.
 - Distinguish submitted input, reported outcomes, captured artifacts, and inferred effects. A honeypot-accepted login or detector label must not imply a confirmed external compromise.

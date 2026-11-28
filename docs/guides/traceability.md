@@ -10,13 +10,13 @@ This guide reviews the existing [evidence](../../ontology/evidence.ttl), [intera
 |---|---|---|
 | `evidence:observedAtDeployment` | Observation → deployment | Explicit capture origin. |
 | `evidence:supportedByRecord` | Observation → source record | Record supporting the account; not automatically derivation. |
-| `evidence:inSourceDataset` | Source record → source dataset version | Scope in which the record is located. |
-| `evidence:recordLocator` | Source record → string | Canonical location within that identified dataset version. |
+| `evidence:inSourceDataset` | Source record → logical source dataset or immutable version | Scope in which the record is located; mutability is documented by the publisher. |
+| `evidence:recordLocator` | Source record → string | Canonical location within that identified logical dataset or version. |
 | `evidence:sourceDeployment` | Source dataset → deployment | A deployment represented in the dataset, not necessarily the origin of every record. |
 | `evidence:describesInteraction` | Observation → interaction | Known action described by the account. |
 | `inter:atDeployment` | Interaction → deployment | Deployment involved in the action; separate from capture origin. |
 
-For an observation with known capture origin and source support, publish its deployment link and supporting records, each with its dataset version and documented locator. Preserve multiple supports rather than arbitrarily selecting one. The optional `evidence:localIdentifier` retains a source key but does not replace the scoped locator. Follow the [identity policy](../modeling/identity-policy.md).
+For an observation with known capture origin and source support, publish its deployment link and supporting records, each with its logical dataset or immutable version and documented locator. Preserve multiple supports rather than arbitrarily selecting one. The optional `evidence:localIdentifier` retains a source key but does not replace the scoped locator. A current-state locator finds a logical record, not a retained historical revision. Follow the [identity policy](../modeling/identity-policy.md).
 
 From a deployment, consumers can search subjects of `evidence:sourceDeployment`, `evidence:observedAtDeployment`, or `inter:atDeployment`. From a dataset they can find its records and supporting observations, then the observations' described interactions. No direct dataset-to-observation or dataset-to-interaction membership property is defined. These traversals need published statements; IRI paths do not supply them.
 
@@ -46,5 +46,5 @@ Do not apply `evidence:supportedByRecord` or `evidence:observedAtDeployment` dir
 
 - Capture origin, located source record, reference source, generating process, and responsible agent are independent questions. A complete path for one does not establish the others.
 - A standalone interaction remains OWL-valid without a report. Observations, enrichments, and sessions can also retain partial information; absent links are not negative findings or automatic validation failures.
-- Timestamp equality, source labels, paths, foreign-key similarity, or shared values do not establish generation, derivation, actor identity, or cross-source occurrence identity. The [source correspondence](../../../honey-semantic-correspondence.md) records Honey's unrecoverable history and cache limits.
+- Timestamp equality, source labels, paths, foreign-key similarity, or shared values do not establish generation, derivation, actor identity, or cross-source occurrence identity. Each publisher must document unrecoverable source history, overwritten values, and cache limitations in its source-specific mapping documentation.
 - Consumers must distinguish direct-origin retrieval from retrieval requiring a complete dataset/record chain. Mandatory joins can exclude partial but useful observations. Query prerequisites must state the published links and entailment assumptions they need; generation and support links are not inferred from one another.
