@@ -4,8 +4,6 @@
 
 The first eleven items of the reordered [first delivery checklist](./first-delivery-checklist.md) are complete at the ontology-structure/documentation level. The shared structure, reuse decisions, identity policy, and [observation model](./guides/observation-model.md) support the [interaction vocabulary](./guides/interaction-vocabulary.md), [artifact vocabulary](./guides/artifact-vocabulary.md), and [GeoIP vocabulary](./guides/geoip-vocabulary.md). Coverage includes event reports, session/network context, authentication, commands, protocol metadata, transfers/captured material, terminal recordings, and independently sourced country/ASN results.
 
-The vocabulary includes named authentication outcomes and an initial [authentication SHACL profile](../shapes/authentication.ttl). It supports logical current-state datasets and immutable versions. Executable source mappings, publication services, deployment tests, and federation infrastructure belong to adopting implementations and are not part of the ontology's verification record. No competency question is claimed here to have been validated against captured production data.
-
 The tenth checklist item is covered by the [traceability review](./guides/traceability.md): existing capture/support/record paths, independent enrichment sources, justified PROV derivation/process paths, and explicitly documented incomplete-source cases. This is a structural/documentation result, not a claim of traceability validated against published records.
 
 ## Naming

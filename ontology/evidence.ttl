@@ -425,7 +425,7 @@ evidence:authenticationOutcome
     rdfs:domain evidence:AuthenticationObservation ;
     rdfs:range evidence:AuthenticationOutcome ;
     rdfs:label "reported authentication outcome"@en ;
-    rdfs:comment "Relates an informational authentication observation to a named reported outcome. It is not a session-wide status or UCO action status. Profile-specific SHACL constraints validate allowed values and multiplicity; this property is not globally functional."@en ;
+    rdfs:comment "Relates an informational authentication observation to a named reported outcome. It is not a session-wide status or UCO action status. This property is not globally functional and does not impose a closed set of values or a completeness requirement."@en ;
     rdfs:isDefinedBy <https://example.org/honeypot/evidence> .
 
 evidence:reportedRealm
