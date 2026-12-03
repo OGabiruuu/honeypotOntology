@@ -105,6 +105,7 @@ These properties supplement the shared relationships listed in [Architecture](..
 | `evidence:commandText` | `evidence:CommandObservation` → `xsd:string` | Original command or subcommand text. |
 | `evidence:targetUsername` | `evidence:CredentialChangeObservation` → `xsd:string` | Username targeted by a credential-change attempt. |
 | `evidence:reportedOutcome` | `evidence:Observation` → `xsd:string` | Source-justified reported outcome. |
+| `evidence:authenticationOutcome` | `evidence:AuthenticationObservation` → `evidence:AuthenticationOutcome` | Named reported result. `evidence:AuthenticationAccepted` and `evidence:AuthenticationRejected` are individuals, not classes. Missing information is not rejection. |
 | `evidence:outcomeScope` | `evidence:Observation` → `xsd:string` | Documented scope of the reported result. |
 | `evidence:clientBanner` | `evidence:ClientAttributeObservation` → `xsd:string` | Client-supplied identification or version banner. |
 | `evidence:terminalColumns` | `evidence:ClientAttributeObservation` → `xsd:nonNegativeInteger` | Reported terminal width in character columns. |

@@ -32,8 +32,9 @@ Domain specializations and their additional properties are listed in the [intera
 | `evidence:Observation` | Informational content describing an observed interaction, object, or state. |
 | `evidence:ObservationActivity` | The temporal act of observing, distinct from its informational output. |
 | `evidence:TransformationActivity` | A process converting or normalizing information. |
-| `evidence:SourceDataset` | An identified dataset version or immutable capture segment used to locate records. |
-| `evidence:SourceRecord` | A record within that version; a record may summarize multiple events or accumulated state. |
+| `evidence:SourceDataset` | An identified logical dataset, immutable dataset version, or capture segment used to locate records; the publication profile documents mutability. |
+| `evidence:SourceRecord` | A logical record or immutable record version; current-state values may change without changing logical identity. |
+| `evidence:AuthenticationOutcome` | A named reported authentication result; accepted and rejected are individuals, not observation subclasses or session states. |
 | `evidence:CapturedArtifact` | Retained digital material, independently of its capture and storage mechanisms. |
 | `enrich:DerivedInformation` | Information produced through transformation, enrichment, or analysis. |
 | `enrich:EnrichmentResult` | Additional sourced information about an object. |
@@ -59,10 +60,11 @@ Domain specializations and their additional properties are listed in the [intera
 | `evidence:observedAtDeployment` | Observation → deployment | Capture origin. |
 | `evidence:supportedByRecord` | Observation → source record | Supporting evidence, without automatic derivation. |
 | `evidence:hasSupportingArtifact` | Observation → captured artifact | Retained supporting material. |
-| `evidence:inSourceDataset` | Source record → dataset version | Record-location scope. |
-| `evidence:sourceDeployment` | Dataset version → deployment | A deployment represented by the dataset; there may be several. |
+| `evidence:inSourceDataset` | Source record → logical dataset or version | Record-location scope, without implied immutability. |
+| `evidence:sourceDeployment` | Dataset → deployment | A deployment represented by the dataset; there may be several. |
 | `evidence:inSession` | Observation → session | Known context even when no interaction can be individually identified. |
-| `evidence:recordLocator` | Source record → string | Documented locator within the dataset version. |
+| `evidence:recordLocator` | Source record → string | Documented locator within the logical dataset or version. |
+| `evidence:authenticationOutcome` | Authentication observation → named outcome | Reported acceptance/rejection of the attempt, not a session-wide status. |
 | `evidence:localIdentifier` | Source record → string | Original source key retained for traceability. |
 | `enrich:enrichesObject` | Enrichment result → UCO object | The object receiving additional characterization. |
 | `enrich:hasSupportingObservation` | Derived information → observation | Evidence supporting a derived description. |

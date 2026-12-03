@@ -4,8 +4,6 @@
 
 The first eleven items of the reordered [first delivery checklist](./first-delivery-checklist.md) are complete at the ontology-structure/documentation level. The shared structure, reuse decisions, identity policy, and [observation model](./guides/observation-model.md) support the [interaction vocabulary](./guides/interaction-vocabulary.md), [artifact vocabulary](./guides/artifact-vocabulary.md), and [GeoIP vocabulary](./guides/geoip-vocabulary.md). Coverage includes event reports, session/network context, authentication, commands, protocol metadata, transfers/captured material, terminal recordings, and independently sourced country/ASN results.
 
-No executable source mappings, observation datasets, analytical algorithms, federation services, or SHACL shapes are included. No competency question is claimed to have been validated against captured data.
-
 The tenth checklist item is covered by the [traceability review](./guides/traceability.md): existing capture/support/record paths, independent enrichment sources, justified PROV derivation/process paths, and explicitly documented incomplete-source cases. This is a structural/documentation result, not a claim of traceability validated against published records.
 
 ## Naming
@@ -17,7 +15,7 @@ The tenth checklist item is covered by the [traceability review](./guides/tracea
 | `evidence:` | `https://example.org/honeypot/evidence/` |
 | `enrich:` | `https://example.org/honeypot/enrichment/` |
 
-These are vocabulary namespaces. Published instances use persistent HTTP(S) IRIs under a controlled domain, with stable installation paths and UUID-based paths for named resources. Local tests without a publication domain can use UUID URNs. The [identity policy](./modeling/identity-policy.md) defines stable generation, explicit origin links, and migration; no final instance domain, registry, or dereferencing service has been configured.
+These are vocabulary namespaces. Published instances use persistent HTTP(S) IRIs under a controlled domain, with stable installation paths and UUID-based paths for named resources. Local tests without a publication domain can use UUID URNs. The [identity policy](./modeling/identity-policy.md) defines stable generation, current-state source lifecycles, explicit origin links, and migration. Publishers choose and manage their publication domains, identities, and HTTP resolution mechanisms.
 
 To replace the provisional vocabulary base before publication:
 
@@ -81,15 +79,9 @@ Checked on 14 November 2026 with the same temporary RDF.rb/RDF::Turtle validatio
 - Checked UCO File reuse for captured files, optional file storage for terminal recordings, and the separate URL range for requested resources.
 - Checked independent country/ASN result hierarchies, direct UCO AutonomousSystem reuse, and organization labels scoped to ASN results.
 - Checked distinct lookup/cache timestamp properties without automatic PROV generation-time semantics, source entities without forced derivation links, and the continued absence of identity/completeness constraints or demo instances.
-- Reviewed reference coverage against the catalogue, schema, writer/importer, and GeoIP cache code. Cache timestamps and preserved older fields do not establish complete lookup history or field-level provenance.
+- Reviewed the distinction between cache-recording times and lookup times. Cache timestamps and preserved older fields do not establish complete lookup history or field-level provenance.
 
 These are syntax and targeted structural checks. Full OWL reasoning and the unresolved unversioned Collections Ontology import remain as documented above; no mappings, SHACL, source-data validation, or competency-query execution were performed.
-
-## Source-correspondence review
-
-The [external Honey correspondence document](../../honey-semantic-correspondence.md) was reviewed on 14 November 2026 against the catalogue, schema, direct writer, importer, and GeoIP cache implementation. Documentation checks verified relative links, 91 referenced local terms, 17 explicitly prefixed upstream terms, coverage of all 25 catalogued event types, 15 event types handled by the reviewed pipelines, and all ten SQL tables.
-
-The review identifies incompatible command flags, lost/overwritten metadata, ingestion-history ambiguities, and normalized-field gaps for free-form session input and detailed campaign metrics. No ontology document was changed, and no application code, mapping, database query, or source-data validation was executed.
 
 ## Instance-publication policy revision
 
