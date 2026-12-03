@@ -111,5 +111,6 @@ UCO `analysis:originatingAnalysis` may connect an analytical result to its UCO a
 
 - The alignments preserve the semantic difference between observations as information and observing as an activity.
 - UCO facets retain their original meanings; the application does not flatten every UCO property onto every resource.
+- Internal facets use blank nodes under the provisional [facet publication profile](identity-policy.md#facet-publication-profile-provisional). Independently referenced facets retain IRIs. This profile differs from UCO 1.5.0's IRI-only facet validation requirement; no imported shapes are changed or executed.
 - No external class or property is given a stronger global domain, range, equivalence, or cardinality by this ontology.
 - Imported SHACL rules have not been executed. Syntactic checks and structural inspection do not establish full OWL consistency or UCO shape conformance.

@@ -39,6 +39,20 @@ Following the [Linked Data principles](https://www.w3.org/DesignIssues/LinkedDat
 
 Retain source/identity lifecycle associations in a publisher-managed registry. The optional `infra:deploymentIdentifier` literal stores the registered installation identifier; descriptive source labels can use `core:name`. These values are not OWL keys. The SQL-to-RDF or other mapping/publication layer assigns instance IRIs, whether RDF is materialized or virtual. Federated queries use those identities rather than generating fresh identifiers.
 
+## Facet publication profile (provisional)
+
+Use blank nodes for UCO facets that only group characteristics of an identified parent resource. This includes software versions, network endpoints, IP values, file metadata, content characteristics, URL values, and autonomous-system numbers. Keep the parent object's identity separate from its descriptor. Facet classes and `core:hasFacet` retain their UCO meanings; these characteristics are not flattened onto the parent.
+
+Assign a persistent HTTP(S) IRI to a facet when consumers must independently cite that exact descriptor, retrieve it directly, or reuse its identity across requests or endpoints. This exception depends on the publication contract, not on the facet class. Resource identities for observations, records, sessions, artifacts, and derived results retain their existing policy.
+
+Traverse an internal facet and retrieve its required characteristics inside the same query to its source, normally within one `SERVICE` block in a federated query. Property paths such as `core:hasFacet/observable:filePath` work with either representation. Consumers must not require `isIRI` for an intermediate facet, use its blank-node label as a persistent identifier, or carry that label into a later request. Cross-source joins must use justified resource correspondence or appropriately qualified values.
+
+Do not share a facet between distinct parent objects merely because their values match. UCO 1.5.0 declares `core:hasFacet` inverse-functional; sharing the same facet can imply parent identity. Multiple descriptions of an already identical parent can consistently reach the same facet within one source graph.
+
+This is a provisional application publication profile. The original UCO 1.5.0 validation shapes require IRI-valued `core:hasFacet`; internal blank nodes depart from that validation requirement while retaining the RDF/OWL modeling structure. The imported vocabulary is not modified, and no SHACL validation is implemented or executed here. Compatibility with those upstream shapes remains a decision for the dedicated validation iteration.
+
+When migrating a previously named internal facet to a blank node, document the retired IRI family and retain access through the parent's stable IRI and characteristic path. Do not publish an invented persistent correspondence to a response-local blank-node label. Existing queries that address a facet IRI directly must switch to the parent traversal.
+
 ## Stable generation and local tests
 
 Generate and retain a UUID for each newly identified source dataset version. For records with a stable locator in that immutable version, a publisher may derive a UUIDv5 using the retained dataset UUID as namespace and the canonical locator as name, then embed the result in the record's HTTP(S) IRI. The UUID namespace is distinct from the HTTP publication namespace. Otherwise, assign a UUID once and persist the association; never generate a fresh UUID for the same account on every read or query.
